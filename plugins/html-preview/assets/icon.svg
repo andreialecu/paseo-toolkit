@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+ <defs>
+  <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1">
+   <stop stop-color="#9570ff"/><stop offset=".52" stop-color="#6946ed"/><stop offset="1" stop-color="#3422a4"/>
+  </linearGradient>
+  <linearGradient id="paper" x2=".2" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#e4e6ff"/>
+  </linearGradient>
+ </defs>
+ <rect width="192" height="192" rx="45" fill="url(#tile)"/>
+ <rect x="26" y="44" width="128" height="104" rx="22" fill="url(#paper)"/>
+ <path fill="#d5d7fb" d="M48 44h84q22 0 22 22v4H26v-4q0-22 22-22Z"/>
+ <circle cx="45" cy="57" r="5" fill="#5133ce"/><circle cx="61" cy="57" r="5" fill="#8f78f0"/><circle cx="77" cy="57" r="5" fill="#b4a6f6"/>
+ <path stroke="#5133ce" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M66 90 50 107l16 17M114 90l16 17-16 17M97 86l-14 42"/>
+ <path fill="#ffe58b" d="M134 16h40q4 0 4 4v40q0 6-5 2l-13-13-17 17q-3 3-6 0l-7-7q-3-3 0-6l17-17-13-13q-4-5 2-5Z" stroke="#3422a4" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

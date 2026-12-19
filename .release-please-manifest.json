@@ -1,4 +1,5 @@
 {
   "plugins/github-pr-preview": "1.0.0",
-  "plugins/next-prompt": "0.0.0"
+  "plugins/next-prompt": "0.0.0",
+  "plugins/html-preview": "0.0.0"
 }

@@ -1,0 +1,8 @@
+{
+  "id": "html-preview",
+  "name": "Large HTML Preview",
+  "description": "Render HTML files of any size in a file tab, with their scripts, in the same sandbox as Paseo's built-in preview.",
+  "icon": "assets/icon.png",
+  "media": [],
+  "requirements": { "paseo": ">=0.21.5" }
+}

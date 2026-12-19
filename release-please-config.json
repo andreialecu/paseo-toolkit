@@ -13,6 +13,9 @@
     },
     "plugins/next-prompt": {
       "component": "next-prompt"
+    },
+    "plugins/html-preview": {
+      "component": "html-preview"
     }
   }
 }
