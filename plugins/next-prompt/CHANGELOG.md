@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 (2026-12-19)
+
+
+### Features
+
+* **next-prompt:** suggest editable follow-ups in the Paseo composer ([f8f448f](https://github.com/andreialecu/paseo-toolkit/commit/f8f448fd5fd5355e7495d7111c76fedddf2b8a7f))
+* **next-prompt:** suggest editable follow-ups in the Paseo composer ([6976213](https://github.com/andreialecu/paseo-toolkit/commit/6976213048e7fde21ef7b859b39c97eac1860590))
+
+## Changelog
+
 ## Local preview
 
 - Added native Claude prompt suggestions and optional Codex prediction forks.
