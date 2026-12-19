@@ -14,6 +14,20 @@ updates:
       interval: weekly
     open-pull-requests-limit: 4
     groups:
-      development:
+      development-patches:
         dependency-type: development
-        update-types: [minor, patch]
+        update-types: [patch]
+        exclude-patterns: ["react", "react-native", "@types/react", "@getpaseo/*", "zod"]
+      development-minors:
+        dependency-type: development
+        update-types: [minor]
+    ignore:
+      # Keep the host compatibility floor. Review changes alongside the Paseo SDK.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]

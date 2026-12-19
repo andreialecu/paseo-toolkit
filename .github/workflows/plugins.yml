@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: node --test scripts/merge-patches.test.mjs
       - id: list
         run: |
           plugins=$(node scripts/plugins.mjs)
