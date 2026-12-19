@@ -1,8 +1,8 @@
 # Large HTML Preview
 
-Open an HTML file of any size in a [Paseo](https://paseo.sh) file tab and see the rendered page, with its scripts running. The page gets the same sandbox as Paseo's built-in preview.
+Open an HTML file of any size in a [Paseo](https://paseo.sh) file tab and see the rendered page, with its scripts running. The page gets the same sandbox as Paseo's built-in preview. On iOS and Android you get a static view without scripts.
 
-**Paseo 0.21.5+** · Desktop and web · Nothing leaves the machine · [Changelog](CHANGELOG.md)
+**Paseo 0.21.5+** · Desktop and web, static view on iOS and Android · Nothing leaves the machine · [Changelog](CHANGELOG.md)
 
 ## Motivation
 
@@ -45,11 +45,13 @@ Agent-written HTML is not trusted markup, so the plugin copies the policy of Pas
 
 The policy is placed before any of the page's own markup, so the page cannot opt out of it. As in Paseo's own preview, a page can still navigate itself, and no CSP directive prevents that.
 
+On iOS and Android the table above does not apply. Paseo's document viewer loads the original file, so the plugin cannot put its policy in front of it. That viewer turns JavaScript, storage and cookies off and refuses any navigation after the first load. A page could still request remote images or stylesheets it links to.
+
 ## Limits
 
 - The whole file is read into memory and sent from the daemon to the app before it renders. Expect a short wait on large files, longer over a remote connection.
 - Pages that load scripts or styles from a CDN will render without them. Inline them, or open the file in a browser.
-- On iOS and Android the panel only shows a message.
+- On iOS and Android the page renders as static HTML: text, tables, styles and inlined images, but no scripts. The panel uses Paseo's `DocumentFrame`, which turns JavaScript off in its WebView, and plugins cannot import a WebView of their own. Charts drawn by scripts stay empty, and a line above the page says so. Paseo's own preview runs scripts on mobile for files up to 10 MB, so for smaller pages pick it in **Open with**.
 
 <details>
 <summary>Local development</summary>

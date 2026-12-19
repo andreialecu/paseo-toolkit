@@ -6,4 +6,4 @@ The first time you open an .html or .htm file, Paseo asks which panel to use. Ch
 
 The page runs in an iframe sandboxed with allow-scripts only, under the same Content Security Policy as Paseo's built-in preview. Inline scripts and styles run. Network requests and remote resources are blocked, and localStorage works in memory only. The plugin has no server code. It reads the file through Paseo and sends nothing anywhere.
 
-Requires Paseo 0.21.5 or later on desktop or web. On phones the panel shows a message instead of the page. The whole file is held in memory while the tab is open.
+Requires Paseo 0.21.5 or later. Desktop and web run the page's scripts. On iOS and Android the page renders as static HTML in Paseo's document viewer, which keeps JavaScript off, so charts drawn by scripts stay empty. The whole file is held in memory while the tab is open.
