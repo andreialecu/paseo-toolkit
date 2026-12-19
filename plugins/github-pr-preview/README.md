@@ -2,17 +2,20 @@
 
 Hover over a GitHub link in [Paseo](https://paseo.sh) to see what changed, whether a PR was approved, or how to reproduce a bug. Stay in the conversation until you need the full page.
 
+**Requires [GitHub CLI](https://cli.github.com/) (`gh`) installed and signed in on the Paseo daemon host**, even for public repositories. Without it, links still open but previews are unavailable.
+
 ![A merged pull request in Paseo’s dark theme and the open issue it fixes in the light theme, shown with sample data](assets/preview.png)
 
 **Paseo 0.21.5+** · Desktop and web · GitHub.com · Read-only GitHub access · [Changelog](CHANGELOG.md)
 
 ## Install
 
-Run these commands **on the machine running the Paseo daemon**. If you connect to a remote host, that host needs [GitHub CLI](https://cli.github.com/) and access to the repositories you want to preview.
+Run these commands as the user running the Paseo daemon. If you connect to a remote host, run them there.
 
-1. Check which GitHub account the host uses.
+1. [Install GitHub CLI](https://cli.github.com/) if needed, then check which GitHub account the host uses.
 
    ```sh
+   gh --version
    gh auth status --hostname github.com
    ```
 

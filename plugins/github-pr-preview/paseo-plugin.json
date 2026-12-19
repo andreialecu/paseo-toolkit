@@ -1,7 +1,8 @@
 {
   "id": "github-pr-preview",
   "name": "GitHub PR & Issue Preview",
-  "description": "Hover over GitHub pull requests and issues in chat or on the original workspace sidebar to preview them.",
+  "description": "Preview GitHub PRs and issues on hover in chat and the sidebar. Requires authenticated GitHub CLI (gh) on the Paseo host.",
+  "icon": "assets/icon.png",
   "media": ["assets/preview.png"],
   "requirements": { "paseo": ">=0.21.5" }
 }
