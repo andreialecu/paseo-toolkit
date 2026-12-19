@@ -10,6 +10,17 @@ Hover over a GitHub link in chat to read an issue or check a pull request. The P
 
 **Paseo 0.21.5+** · Desktop and web · [Setup and permissions](plugins/github-pr-preview/README.md#install) · [Changelog](plugins/github-pr-preview/CHANGELOG.md)
 
+## Install from GitHub
+
+Enable plugins in Paseo settings. On the daemon host, sign in with [GitHub CLI](https://cli.github.com/) using `gh auth login` if needed. To install [version 1.0.0](https://github.com/andreialecu/paseo-toolkit/releases/tag/github-pr-preview-v1.0.0), run
+
+```sh
+paseo plugin install git:andreialecu/paseo-toolkit:plugins/github-pr-preview --ref github-pr-preview-v1.0.0
+paseo plugin ls github-pr-preview
+```
+
+For another version, use its tag from [Releases](https://github.com/andreialecu/paseo-toolkit/releases).
+
 ## Install from a checkout
 
 Enable plugins in Paseo settings. On the daemon host, authenticate [GitHub CLI](https://cli.github.com/) and run these commands from the repository root.
