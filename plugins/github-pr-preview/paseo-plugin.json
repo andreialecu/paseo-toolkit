@@ -1,0 +1,7 @@
+{
+  "id": "github-pr-preview",
+  "name": "GitHub PR & Issue Preview",
+  "description": "Hover over GitHub pull requests and issues in chat or on the original workspace sidebar to preview them.",
+  "media": ["assets/preview.png"],
+  "requirements": { "paseo": ">=0.21.5" }
+}
