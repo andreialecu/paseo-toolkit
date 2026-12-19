@@ -2,6 +2,12 @@
 
 Independent plugins for [Paseo](https://paseo.sh). Each plugin has its own installation path, dependencies, changelog and release tags.
 
+## [Next Prompt](plugins/next-prompt/README.md) · Local preview
+
+See one suggested follow-up in an empty composer. **Tab** inserts it for editing. **Escape** dismisses it. Claude supplies its own prediction. Codex can use an optional temporary fork with one extra model turn.
+
+**Paseo 0.21.5+** · macOS and Linux hosts · [Local testing and limitations](plugins/next-prompt/README.md#local-testing)
+
 ## [GitHub PR & Issue Preview](plugins/github-pr-preview/README.md)
 
 Hover over a GitHub link in chat to read an issue or check a pull request. The PR number in the workspace sidebar opens the same preview.

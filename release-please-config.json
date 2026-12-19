@@ -10,6 +10,9 @@
   "packages": {
     "plugins/github-pr-preview": {
       "component": "github-pr-preview"
+    },
+    "plugins/next-prompt": {
+      "component": "next-prompt"
     }
   }
 }

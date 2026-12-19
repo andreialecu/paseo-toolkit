@@ -1,0 +1,7 @@
+{
+  "id": "next-prompt",
+  "name": "Next Prompt",
+  "icon": "assets/icon.png",
+  "description": "Preview a follow-up after a turn. Press Tab to edit it or Escape to dismiss.",
+  "requirements": { "paseo": ">=0.21.5" }
+}
