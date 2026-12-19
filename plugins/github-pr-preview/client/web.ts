@@ -18,7 +18,8 @@ interface NodeBox {
   };
   isConnected: boolean;
   textContent: string | null;
-  style: { cssText: string };
+  style: { cssText: string; visibility: string };
+  querySelector(selector: string): NodeBox | null;
   setAttribute(key: string, value: string): void;
   append(...nodes: NodeBox[]): void;
   remove(): void;
@@ -31,6 +32,7 @@ interface Input {
 }
 declare const document: {
   body: NodeBox;
+  querySelectorAll(selector: string): Iterable<NodeBox>;
   createElement(name: string): NodeBox;
   addEventListener(type: string, handler: (e: Input) => void, capture: boolean): void;
   removeEventListener(type: string, handler: (e: Input) => void, capture: boolean): void;
@@ -150,11 +152,6 @@ function render(pr: Details | null, anchor: NodeBox, sidebar: boolean, label = "
       );
     card.append(stats);
   }
-  const hide = document.createElement("style");
-  hide.textContent = sidebar
-    ? '[data-testid="workspace-hover-card"]{visibility:hidden!important}'
-    : '[role="tooltip"]:not([data-github-pr-preview]){visibility:hidden!important}';
-  card.append(hide);
   document.body.append(card);
   const r = anchor.getBoundingClientRect(),
     size = card.getBoundingClientRect();
@@ -173,6 +170,41 @@ function render(pr: Details | null, anchor: NodeBox, sidebar: boolean, label = "
   return card;
 }
 
+// A native tooltip can mount after our loading card. Only suppress a
+// duplicate for this target and restore the host's inline style on exit.
+function suppressDuplicate(href: string, number: string) {
+  const selector = number
+    ? '[data-testid="workspace-hover-card"]'
+    : '[role="tooltip"]:not([data-github-pr-preview])';
+  let hidden: NodeBox | null = null;
+  let previous = "";
+  function restore() {
+    if (hidden && hidden.style.visibility === "hidden") hidden.style.visibility = previous;
+    hidden = null;
+  }
+  function sync() {
+    for (const node of document.querySelectorAll(selector)) {
+      const match = number
+        ? node
+            .querySelector('[role="link"]')
+            ?.textContent?.trim()
+            .match(/^#?(\d+)\b/)?.[1] === number
+        : node.textContent?.trim().endsWith(href);
+      if (!match) continue;
+      if (hidden !== node) {
+        restore();
+        previous = node.style.visibility;
+        hidden = node;
+        node.style.visibility = "hidden";
+      }
+      return;
+    }
+    restore();
+  }
+  sync();
+  return { sync, restore };
+}
+
 export function install(resolve: ReturnType<typeof resolver>) {
   if (Platform.OS !== "web" || typeof document === "undefined") return () => {};
   let active: NodeBox | null = null,
@@ -180,7 +212,10 @@ export function install(resolve: ReturnType<typeof resolver>) {
     timer: ReturnType<typeof setTimeout> | undefined,
     version = 0;
   let watch: ReturnType<typeof setInterval> | undefined;
+  let duplicate: ReturnType<typeof suppressDuplicate> | undefined;
   function clear() {
+    duplicate?.restore();
+    duplicate = undefined;
     clearInterval(watch);
     version++;
     clearTimeout(timer);
@@ -208,7 +243,8 @@ export function install(resolve: ReturnType<typeof resolver>) {
           row &&
           anchor.textContent?.trim().match(/^#?(\d+)\b/)?.[1] === number));
     timer = setTimeout(async () => {
-      if (!valid() || current !== version) return;
+      if (current !== version) return;
+      if (!valid()) return clear();
       const parts = githubUrl(href)?.split("/");
       const label = parts
         ? (parts[5] === "issues" ? "Issue" : "PR") +
@@ -220,8 +256,10 @@ export function install(resolve: ReturnType<typeof resolver>) {
           parts[6]
         : "PR #" + number;
       card = render(null, anchor, !!row, label);
+      duplicate = suppressDuplicate(href, row ? number : "");
       watch = setInterval(() => {
         if (!valid()) clear();
+        else duplicate?.sync();
       }, 250);
       try {
         const pr = await resolve(href, row, number);

@@ -35,3 +35,9 @@ npm test
 ```
 
 See the [release guide](RELEASING.md) to add another plugin, review a release PR or install a specific Git tag.
+
+[Contributing](CONTRIBUTING.md) · [Security and private reporting](SECURITY.md)
+
+## License
+
+[MIT](LICENSE) © 2026 Andrei Alecu

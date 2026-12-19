@@ -71,11 +71,18 @@ Using Node.js 24, install the development dependencies, check the TypeScript sou
 npm ci --ignore-scripts
 npm run typecheck
 npm test
+npm run test:browser
 paseo plugin reload github-pr-preview
 ```
+
+The browser tests use Google Chrome and simulated GitHub responses. They do not need a GitHub account or a running daemon.
 
 The [web client](client/web.ts) handles hover, focus and positioning. The [target resolver](client/target.ts) maps a sidebar badge to a workspace PR. The [server](server/read.ts) runs GitHub CLI and returns the fields defined in the [shared contract](shared/preview.ts).
 
 To check a UI change, try both links above and a sidebar PR. Switch themes with a card open, then try a narrow window and a long repository name. The state and number should stay on one line.
 
 </details>
+
+## License
+
+[MIT](LICENSE) © 2026 Andrei Alecu

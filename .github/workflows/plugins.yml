@@ -12,12 +12,17 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       plugins: ${{ steps.list.outputs.plugins }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - id: list
         run: |
           plugins=$(node scripts/plugins.mjs)
@@ -26,6 +31,7 @@ jobs:
   check:
     needs: discover
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -45,12 +51,15 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test --if-present
-      - run: npm pack --dry-run --ignore-scripts
+      - run: npm run test:browser --if-present
+      - run: node ../../scripts/check-package.mjs
+      - run: npm audit --omit=dev --audit-level=high
 
   release:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: release-please-main
       cancel-in-progress: false
