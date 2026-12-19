@@ -11,13 +11,16 @@
     "OVERVIEW.*.md",
     "index.client.ts",
     "index.client.tsx",
+    "index.server.ts",
+    "server/",
     "assets/",
     "client/",
     "shared/"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:browser": "node --test test/browser.mjs"
+    "test:browser": "node --test test/browser.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@getpaseo/plugin": "0.21.5",

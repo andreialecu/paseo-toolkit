@@ -6,4 +6,5 @@ Before the first public release, the local preview renders HTML files above the 
 
 - Load the page from a blob: URL in a sandboxed iframe, under the built-in preview's Content Security Policy.
 - Give pages an in-memory localStorage and sessionStorage.
-- Show a static view without scripts on iOS and Android.
+- Run pages on iOS and Android through Paseo's HtmlFrame.
+- Add a bar with the file size, Reload, Open in browser and Show in folder.

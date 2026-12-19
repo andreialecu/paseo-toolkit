@@ -1,8 +1,8 @@
 # Large HTML Preview
 
-Open an HTML file of any size in a [Paseo](https://paseo.sh) file tab and see the rendered page, with its scripts running. The page gets the same sandbox as Paseo's built-in preview. On iOS and Android you get a static view without scripts.
+Open an HTML file of any size in a [Paseo](https://paseo.sh) file tab and see the rendered page, with its scripts running. The page gets the same sandbox as Paseo's built-in preview.
 
-**Paseo 0.21.5+** · Desktop and web, static view on iOS and Android · Nothing leaves the machine · [Changelog](CHANGELOG.md)
+**Paseo 0.21.5+** · Desktop, web, iOS and Android · Nothing leaves the machine · [Changelog](CHANGELOG.md)
 
 ## Motivation
 
@@ -33,6 +33,16 @@ Open an `.html` or `.htm` file. Paseo opens its own preview first and asks once 
 
 When the file changes on disk, the page reloads with the new version.
 
+The bar above the page shows the file size and three buttons:
+
+| Button | What it does |
+| --- | --- |
+| Reload | Runs the page again from scratch, scripts included |
+| Open in browser | Opens the file in the default browser of the machine running the Paseo daemon |
+| Show in folder | Shows the file in Finder, Explorer or the Linux file manager of that machine |
+
+The last two run on the daemon host, so with a remote daemon they open there, not on your screen. Phones only get Reload.
+
 ## Security
 
 Agent-written HTML is not trusted markup, so the plugin copies the policy of Paseo's built-in preview:
@@ -45,13 +55,15 @@ Agent-written HTML is not trusted markup, so the plugin copies the policy of Pas
 
 The policy is placed before any of the page's own markup, so the page cannot opt out of it. As in Paseo's own preview, a page can still navigate itself, and no CSP directive prevents that.
 
-On iOS and Android the table above does not apply. Paseo's document viewer loads the original file, so the plugin cannot put its policy in front of it. That viewer turns JavaScript, storage and cookies off and refuses any navigation after the first load. A page could still request remote images or stylesheets it links to.
+On iOS and Android the page goes through Paseo's `HtmlFrame`, which adds its own CSP with no network, and turns storage, cookies and navigation off. Scripts run there too.
+
+Open in browser and Show in folder call the plugin's daemon code. It accepts only an absolute path to an existing `.html` or `.htm` file, and runs `open`, `explorer.exe` or `xdg-open` with that path as an argument, never through a shell.
 
 ## Limits
 
 - The whole file is read into memory and sent from the daemon to the app before it renders. Expect a short wait on large files, longer over a remote connection.
 - Pages that load scripts or styles from a CDN will render without them. Inline them, or open the file in a browser.
-- On iOS and Android the page renders as static HTML: text, tables, styles and inlined images, but no scripts. The panel uses Paseo's `DocumentFrame`, which turns JavaScript off in its WebView, and plugins cannot import a WebView of their own. Charts drawn by scripts stay empty, and a line above the page says so. Paseo's own preview runs scripts on mobile for files up to 10 MB, so for smaller pages pick it in **Open with**.
+- On iOS and Android the whole page goes to the WebView as text. Very large files can stay blank on a phone. The limit on phones has not been measured yet.
 
 <details>
 <summary>Local development</summary>
