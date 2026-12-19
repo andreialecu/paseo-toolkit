@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/andreialecu/paseo-toolkit/compare/github-pr-preview-v1.0.0...github-pr-preview-v1.0.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **github-pr-preview:** show the hover card and cursor in the plugin icon ([4b208e5](https://github.com/andreialecu/paseo-toolkit/commit/4b208e558603fa473af7d88bf144b48048c44b33))
+* **github-pr-preview:** show the plugin icon and GitHub CLI requirement ([e3c33c8](https://github.com/andreialecu/paseo-toolkit/commit/e3c33c846a8719b5fd33121ad5b8b8cfc1bd63f9))
+
 ## 1.0.0 (2026-12-19)
 
 
