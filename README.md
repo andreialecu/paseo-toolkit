@@ -16,6 +16,12 @@ Hover over a GitHub link in chat to read an issue or check a pull request. The P
 
 **Paseo 0.21.5+** · Desktop and web · [Setup and permissions](plugins/github-pr-preview/README.md#install) · [Changelog](plugins/github-pr-preview/CHANGELOG.md)
 
+## [Large HTML Preview](plugins/html-preview/README.md) · Local preview
+
+Open an HTML file of any size in a file tab and see the rendered page. Paseo's own preview stops at 2 MiB, and the file tab refuses files over 50 MB. Generated reports with inlined data often exceed both. [Why](plugins/html-preview/README.md#motivation)
+
+**Paseo 0.21.5+** · Desktop and web · [Security](plugins/html-preview/README.md#security) · [Changelog](plugins/html-preview/CHANGELOG.md)
+
 ## Install from GitHub
 
 Enable plugins in Paseo settings. On the daemon host, sign in with [GitHub CLI](https://cli.github.com/) using `gh auth login` if needed. To install [version 1.0.0](https://github.com/andreialecu/paseo-toolkit/releases/tag/github-pr-preview-v1.0.0), run
